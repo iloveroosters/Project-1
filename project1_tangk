@@ -1,0 +1,70 @@
+"""
+Author: Karen Tang
+Date: March 15, 2026
+FileName: barista_game.py
+Purpose: This program suns a simple text-based barista game where the player serves coffee orders from customers !!
+"""
+
+
+import random
+import math
+
+print("☕ Welcome to the Python Barista Game!")
+name = input("What is your name, barista? ")
+
+money = 0
+day = 1
+
+drinks = ["latte", "espresso", "cappuccino", "americano"]
+
+print("\nHello", name + "! Your coffee shift begins now.\n")
+
+while True:
+
+    print("----- Day", day, "-----")
+
+    customers = random.randint(2, 5)
+    print("Customers today:", customers)
+
+    for i in range(customers):
+
+        order = random.choice(drinks)
+        price = random.randint(3, 7)
+
+        print("\nCustomer", i + 1, "orders a", order)
+        answer = input("Type the drink to serve it: ").lower()
+
+        if answer == order:
+            print("✅ Correct! You served the drink.")
+            money += price
+        else:
+            print("❌ Wrong drink! Customer leaves.")
+
+    # tip calculation using math module
+    tip = math.floor(money * 0.1)
+    money += tip
+
+    print("\nYou earned a tip of $", tip)
+    print("Total money:", money)
+
+    # ask player to continue
+    choice = input("\nContinue to next day? (yes/no): ").lower()
+
+    if choice == "no":
+        break
+
+    day += 1
+
+print("\nShift ended.")
+print("You made $", money)
+
+# convert string input to number example
+goal = input("\nWhat was your money goal today? ")
+goal = int(goal)
+
+if money >= goal:
+    print("🎉 You reached your goal!")
+elif money >= goal / 2:
+    print("🙂 Not bad, but you can do better!")
+else:
+    print("☹️ Tough shift today.")
